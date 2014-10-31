@@ -1,0 +1,142 @@
+This page is meant to get you started with RFNoC. Note that it is still in its early alpha stages at this point, anything can be broken and anything can change. Working on RFNoC is only recommended to advanced users of UHD and USRPs.
+
+Here, the assumption is that you are using the git repository directly. You should not be running RFNoC using a source tarball, and there will be no installers available until the project has reached some kind of maturity.
+
+## Installing UHD/RFNoC Branch
+
+To install the RFNoC version of UHD, you simply need to switch to the rfnoc-devel branch on the UHD repository by running `git checkout rfnoc-devel` or `git checkout -b rfnoc-devel -t origin/rfnoc-devel`.
+* <https://github.com/EttusResearch/uhd/tree/rfnoc-devel>
+
+Run cmake, make and make install as you would with a regular UHD build. It is not necessary to uninstall a previous installation beforehand. You might need to disable USRP1 support, though.
+
+## Getting the default FPGA image
+
+Of course, the whole point of RFNoC is to create your own FPGA images. However, we recommend you start with our default image, which is pre-built with a set of blocks (FFT, an FIR, etc.). To get this, simply run
+
+    $ uhd_images_downloader
+
+as you would with your standard source build. We will be updating the default image occasionally, and you can run `uhd_images_downloader` again after running `git pull` and re-installing.
+
+Next, you need flash the image to your device. You can either run `usrp_x3xx_fpga_burner` with your usual settings (it will select the default RFNoC image if you downloaded them as discussed before), which will permanently install the image on the device (i.e., it will always be available after powering on and off).
+
+Alternatively, you can simply JTAG the image to the FPGA using the `usrp_x3xx_fpga_jtag_programmer.sh` script which can be found in `tools/`. After power cycling, this will be lost and you will need to flash again. Running this tool requires an installation of Xilinx tools (specifically, impact). See the `--help` output for more information.
+
+## Accessing the FPGA code
+
+The simplest way is to update the fpga-src submodule in the UHD repository. After checking out the `rfnoc-devel` branch, run
+
+    $ git submodule sync
+    $ git submodule update
+
+to have the latest RFNoC FPGA branch checked out inside your `fpga-src` subdirectory. If you switch between branches, the following post-checkout hook will be useful:
+```{.sh}
+#!/bin/bash
+if [[ "$3" == "1" ]]; then
+        git submodule sync
+        git submodule update
+fi
+```
+
+Place this code into `.git/hooks/post-checkout` inside your repository and activate it by making the file executable (`chmod +x`).
+
+## Testing the installation
+
+OK, you now have everything in place to start hacking! If you have followed all the steps above, you now have:
+* UHD/RFNoC downloaded and installed
+* FPGA code available
+* A valid RFNoC image on your X300/X310
+
+Before continuing, run this command to see if everything is in order:
+
+    $ uhd_usrp_probe --init-only
+
+If everything worked, you will see a lot of output (The RFNoC code is currently very verbose). The final lines of the output should look something like this:
+```
+-- ========== Full list of RFNoC blocks: ============
+-- * 0/Radio_0
+-- * 0/Radio_1
+-- * 0/AddSub_0
+-- * 0/FIR_0
+-- * 0/FFT_0
+-- * 0/Window_0
+-- * 0/NullSrcSink_0
+```
+*Note*: The actual names and number of blocks can differ. However, it should start with the radios, and then a couple more lines of block IDs should follow.
+
+
+## Getting started with UHD development
+
+A good place to start looking how to use RFNoC from UHD is the examples directory. There are a few new examples:
+
+* `rx_samples_to_file` can be configured to put an RFNoC block in between radio and host.
+* `rfnoc_nullsource_ce_rx` Is an example that chains a null source to another block and streams the data to the host.
+
+These examples demonstrate a lot of the core features of RFNoC.
+
+
+## Getting started with GNU Radio + RFNoC
+
+A good way of getting started with RFNoC in a more tangible fashion is to install our modified version of GNU Radio (no, we are not forking GNU Radio, but until we figure out a good way to merge these changes back into GNU Radio, we need to run our own branch). The major changes between this branch and regular GNU Radio are a couple of new blocks, some modifications to GRC and additional GRC bindings.
+
+Either check out our GNU Radio git repository <https://github.com/EttusResearch/gnuradio> or add it as a remote to your existing repository. Then, check out the branch rfnoc-devel on that repository. Build as usual (cmake, make, make install). Don't forget to activate gr-uhd support.
+
+After installation, you can run the examples from gr-uhd/examples/grc (the ones starting with 'rfnoc' are the interesting ones).
+
+A couple of rules for building GNU Radio flow graphs:
+* You always need a device3 object in your flow graph (it does not get connected).
+* You can't both connect rfnoc ports and regular streaming ports (unless a block has multiple ports).
+
+
+## Building your own custom block
+
+### Host code: C++ block control
+
+At this point, every block needs a block controller class, written in C++. You will need to create the following functions:
+* Public header: This goes into include/uhd/usrp/rfnoc. Follow the examples there, e.g. `fft_block_ctrl.hpp`
+* Implementation: This goes into lib/usrp/rfnoc/, e.g. `fft_block_ctrl_impl.cpp`
+* XML descriptor: This goes into include/uhd/usrp/rfnoc/, e.g. `fft.xml`
+
+Use the Doxygen manual and the examples to navigate the API.
+
+Add the files to the build system and install. You're ready to go -- once the FPGA image is ready!
+
+
+### FPGA side: Writing and wiring up a RFNoC computation engines
+
+#### Writing Computation Engines
+##### NoC Shell
+RFNoC blocks or Computation Engines (CEs) in the FPGA use a NoC Shell instance to interface with the rest of RFNoC. NoC Shell implements RFNoC's core functionality: packet muxing and demuxing, flow control, and the settings register bus (i.e. write/read control/status registers). The NoC Shell has an interface to the RFNoC AXI stream crossbar and a user interface.
+
+The user interface consists of four AXI stream interfaces and a settings register bus:
+* str_sink: Input sample data packets
+    * Data coming from host or another CE
+* str_src: Output sample data packets
+    * Data going to another CE or host
+* cmdout: Command packets
+    * Typically used to write settings registers in another CE 
+* ackin: Acknowledge packets
+    * Responses from command packet, contains value from selected readback register
+    * For register readback, send command packet to set readback address and acknowledge packet will have readback register value
+* set_data/addr: Settings register bus that provides write/read access to control/status registers
+
+_Note: NoC Shell AXI stream interfaces expect CHDR packets with a proper header! See [RFNoC Development](https://github.com/EttusResearch/uhddev/wiki/RFNoC-Development) for information on CHDR_
+
+AXI Stream is a ARM AMBA standard interface. Xilinx has a [AXI Reference Guide](http://www.xilinx.com/support/documentation/ip_documentation/ug761_axi_reference_guide.pdf) with more details on this standard.
+
+##### AXI Wrapper
+Many designs will want to use an AXI Stream interface with only sample data. However, the NoC Shell expects CHDR packets. To ease interfacing user code, the AXI Wrapper block provides the necessary logic to strip and insert the CHDR header, effectively converting packetized sample data into streaming sample data and vice versa. The example RFNoC blocks `noc_block_fft.v` and `noc_block_fir.v` show how AXI Wrapper is used to implement existing Xilinx AXI Stream based IP within a computation engine.
+
+_Note: AXI Wrapper also supports AXI Stream buses for configuration. These buses are driven via setting bus registers and do not have back pressure._
+
+##### Wiring up a computation engine
+Hooking up computation engines to the RFNoC AXI Stream crossbar occurs in the file `rfnoc_auto_ce_inst.v`. In the future this file will be automatically generated, but for now CEs need to be manually instantiated. Remember to adjust the parameter `NUM_CE` to match the number of instantiated CEs.
+
+##### Building an image with RFNoC
+The build process is based on the typical makefile approach for building FPGA images for other products. Make sure to include the files associated with your CEs in the appropriate Makefile.srcs (likely `usrp3/lib/rfnoc/Makefile.src`). RFNoC will be included in the FPGA image if the environmental variable "RFNOC" is set.
+
+X310: `make RFNOC=1 X310_HGS`
+
+X300: `make RFNOC=1 X300_HGS`
+
+
+ 
