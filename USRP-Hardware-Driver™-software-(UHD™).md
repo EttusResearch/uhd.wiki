@@ -1,0 +1,4 @@
+# *USRP Hardware Driver™ software* (UHD™)
+
+The *USRP Hardware Driver™* software (UHD™) is the hardware driver for all USRP devices. It works on all major platforms (Linux, Windows, and Mac) and can be built with GCC, Clang, and MSVC compilers.
+
