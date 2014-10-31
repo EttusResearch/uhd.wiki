@@ -15,7 +15,7 @@ Of course, the whole point of RFNoC is to create your own FPGA images. However, 
 
     $ uhd_images_downloader
 
-as you would with your standard source build. We will be updating the default image occasionally, and you can run `uhd_images_downloader` again after running `git pull` and re-installing.
+as you would with your standard source build. We will be updating the default image occasionally, and you can run `uhd_images_downloader` again after running `git pull` and re-installing. The `usrp_x310_fpga_HGS.bit` file is modified with respect to master branch's version.
 
 Next, you need flash the image to your device. You can either run `usrp_x3xx_fpga_burner` with your usual settings (it will select the default RFNoC image if you downloaded them as discussed before), which will permanently install the image on the device (i.e., it will always be available after powering on and off).
 
