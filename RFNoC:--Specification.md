@@ -683,5 +683,3 @@ Find the list of NoC-IDs in the XML descriptors in `include/uhd/usrp/rfnoc/block
 ** Wait until the correct number of packets are available
 ** When a packet is dropped (e.g. overflows), all packets corresponding to one vector must be dropped
 
-
-vim: ft=markdown:
