@@ -27,7 +27,8 @@ Alternatively, you can simply JTAG the image to the FPGA using the `usrp_x3xx_fp
 
 ## Accessing the FPGA code
 
-The simplest way is to update the fpga-src submodule in the UHD repository. After checking out the `rfnoc-devel` branch, run
+The simplest way is to update the fpga-src submodule in the UHD repository. After checking out the `rfnoc-devel` branch, run:
+
     $ git submodule init
     $ git submodule sync
     $ git submodule update
