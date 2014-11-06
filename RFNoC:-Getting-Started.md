@@ -4,7 +4,11 @@ Here, the assumption is that you are using the git repository directly. You shou
 
 ## Installing UHD/RFNoC Branch
 
-To install the RFNoC version of UHD, you simply need to switch to the rfnoc-devel branch on the UHD repository by running `git checkout rfnoc-devel` or `git checkout -b rfnoc-devel -t origin/rfnoc-devel`.
+To install the RFNoC version of UHD, you need to use the main uhd repository.  If you don't already have a local copy, you can create a new one with:
+
+`git clone https://github.com/EttusResearch/uhd.git`
+
+In that local repository, you simply need to switch to the rfnoc-devel branch on the UHD repository by running `git checkout rfnoc-devel` or `git checkout -b rfnoc-devel -t origin/rfnoc-devel`.
 * <https://github.com/EttusResearch/uhd/tree/rfnoc-devel>
 
 Run cmake, make and make install as you would with a regular UHD build. It is not necessary to uninstall a previous installation beforehand. You might need to disable USRP1 support, though.
@@ -24,7 +28,7 @@ Alternatively, you can simply JTAG the image to the FPGA using the `usrp_x3xx_fp
 ## Accessing the FPGA code
 
 The simplest way is to update the fpga-src submodule in the UHD repository. After checking out the `rfnoc-devel` branch, run
-
+    $ git submodule init      #  This only needs to be done the first time
     $ git submodule sync
     $ git submodule update
 
