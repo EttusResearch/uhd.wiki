@@ -124,7 +124,7 @@ The user interface consists of four AXI stream interfaces and a settings registe
     * For register readback, send command packet to set readback address and acknowledge packet will have readback register value
 * set_data/addr: Settings register bus that provides write/read access to control/status registers
 
-_Note: NoC Shell AXI stream interfaces expect CHDR packets with a proper header! See [RFNoC Development](https://github.com/EttusResearch/uhddev/wiki/RFNoC-Development) for information on CHDR_
+_Note: NoC Shell AXI stream interfaces expect CHDR packets with a proper header! See the manual for information on CHDR and SID.
 
 AXI Stream is a ARM AMBA standard interface. Xilinx has a [AXI Reference Guide](http://www.xilinx.com/support/documentation/ip_documentation/ug761_axi_reference_guide.pdf) with more details on this standard.
 
