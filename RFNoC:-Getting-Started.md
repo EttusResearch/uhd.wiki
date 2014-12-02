@@ -104,7 +104,7 @@ Use the Doxygen manual and the examples to navigate the API.
 Add the files to the build system and install. You're ready to go -- once the FPGA image is ready!
 
 
-### FPGA side: Writing and wiring up a RFNoC computation engines
+### FPGA code: Writing and wiring up a RFNoC computation engine
 
 #### Writing Computation Engines
 ##### NoC Shell
@@ -122,14 +122,14 @@ The user interface consists of four AXI stream interfaces and a settings registe
     * For register readback, send command packet to set readback address and acknowledge packet will have readback register value
 * set_data/addr: Settings register bus that provides write/read access to control/status registers
 
-_Note: NoC Shell AXI stream interfaces expect CHDR packets with a proper header! See the manual for information on CHDR and SID.
+_Note: NoC Shell AXI stream interfaces expect CHDR packets with a proper header! See the manual for information on CHDR and SID._
 
-AXI Stream is a ARM AMBA standard interface. Xilinx has a [AXI Reference Guide](http://www.xilinx.com/support/documentation/ip_documentation/ug761_axi_reference_guide.pdf) with more details on this standard.
+AXI Stream is an ARM AMBA standard interface. Xilinx has an [AXI Reference Guide](http://www.xilinx.com/support/documentation/ip_documentation/ug761_axi_reference_guide.pdf) with more details on this standard.
 
 ##### AXI Wrapper
 Many designs will want to use an AXI Stream interface with only sample data. However, the NoC Shell expects CHDR packets. To ease interfacing user code, the AXI Wrapper block provides the necessary logic to strip and insert the CHDR header, effectively converting packetized sample data into streaming sample data and vice versa. The example RFNoC blocks `noc_block_fft.v` and `noc_block_fir.v` show how AXI Wrapper is used to implement existing Xilinx AXI Stream based IP within a computation engine.
 
-_Note: AXI Wrapper also supports AXI Stream buses for configuration. These buses are driven via setting bus registers and do not have back pressure._
+_Note: AXI Wrapper also supports AXI Stream buses for configuration. These buses are driven via the setting register bus and do not have back pressure. They also consume two user register addresses per bus._
 
 ##### Wiring up a computation engine
 Hooking up computation engines to the RFNoC AXI Stream crossbar occurs in the file `rfnoc_auto_ce_inst.v`. In the future this file will be automatically generated, but for now CEs need to be manually instantiated. Remember to adjust the parameter `NUM_CE` to match the number of instantiated CEs.
