@@ -10,3 +10,8 @@ The *USRP Hardware Driver™* software (UHD™) is the hardware driver for all U
 If you would like to try early access to our alpha release of RFNoC, please read these pages:
 * [[RFNoC - Getting Started|RFNoC: Getting Started]]
 * [[RFNoC - Specification|RFNoC:--Specification]]
+
+### Known outstanding bugs / missing features:
+
+* MIMO/aligned streaming currently not supported in GNU Radio
+* Overruns in radio can stall streaming on RX
