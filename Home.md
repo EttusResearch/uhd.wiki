@@ -5,7 +5,7 @@ The *USRP Hardware Driver™* software (UHD™) is the hardware driver for all U
 
 ## RFNoC
 
-**Note: RFNoC is still under heavy development and should be considered alpha. API can change anytime and it is not recommended building production code based off of this. **
+> Note: RFNoC is still under heavy development and should be considered alpha. API can change anytime and it is not recommended building production code based off of this.
 
 If you would like to try early access to our alpha release of RFNoC, please read these pages:
 * [[RFNoC - Getting Started|RFNoC: Getting Started]]
