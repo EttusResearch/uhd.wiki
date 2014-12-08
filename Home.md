@@ -13,5 +13,8 @@ If you would like to try early access to our alpha release of RFNoC, please read
 
 ### Known outstanding bugs / missing features:
 
+These are known issues with the current state of RFNoC. All of these issues are being worked on.
+
 * MIMO/aligned streaming currently not supported in GNU Radio
 * Overruns in radio can stall streaming on RX
+* XML description of blocks incomplete
