@@ -79,15 +79,24 @@ These examples demonstrate a lot of the core features of RFNoC.
 
 ## Getting started with GNU Radio + RFNoC
 
-A good way of getting started with RFNoC in a more tangible fashion is to install our modified version of GNU Radio (no, we are not forking GNU Radio, but until we figure out a good way to merge these changes back into GNU Radio, we need to run our own branch). The major changes between this branch and regular GNU Radio are a couple of new blocks, some modifications to GRC and additional GRC bindings.
+A good way of getting started with RFNoC in a more tangible fashion is to use GNU Radio. You will need the <https://github.com/EttusResearch/gnuradio> out-of-tree module (OOT) to be able to use RFNoC blocks in your local GNU Radio / GRC installation. This OOT contains a few blocks that allow you to configure your FPGA through GRC (*Note:* As these blocks mature, they will be upstreamed to gr-uhd).
 
-Either check out our GNU Radio git repository <https://github.com/EttusResearch/gnuradio> or add it as a remote to your existing repository. Then, check out the branch rfnoc-devel on that repository. Build as usual (cmake, make, make install). Don't forget to activate gr-uhd support.
+In order to be able to build gr-ettus, you will need a very recent GNU Radio (at least version 3.7.6) and UHD installed from the rfnoc-devel branch.
 
-After installation, you can run the examples from gr-uhd/examples/grc (the ones starting with 'rfnoc' are the interesting ones).
+> Please note: gr-ettus is a container used by Ettus Research to disseminate experimental, unstable or under-development features for gr-uhd.
+> It is *not a replacement* for gr-uhd (in fact, the latter is a requirement for gr-ettus).
+
+After installation, you can run the examples from `gr-ettus/examples/rfnoc`.
 
 A couple of rules for building GNU Radio flow graphs:
 * You always need a device3 object in your flow graph (it does not get connected).
-* You can't both connect rfnoc ports and regular streaming ports (unless a block has multiple ports).
+* You should have at least two RFNoC blocks connected together, going `GNU Radio Block-> RFNoC Block -> GNU Radio Block` is not recommended (it will work, but with suboptimal performance).
+
+### Installing gr-ettus, GNU Radio and UHD through PyBOMBS
+
+Currently, PyBOMBS does not allow to choose branches, so installing the entire list of requirements with a single PyBOMBS command is not possible.
+
+One way to do it is to install UHD manually from rfnoc-devel branch, then set `forcepkgs = uhd` in PyBOMBS. This will make PyBOMBS assume that UHD is already installed and leave it out of the requirements. Then you can run `pybombs install gr-ettus` and it will install both GNU Radio and gr-ettus.
 
 
 ## Building your own custom block
