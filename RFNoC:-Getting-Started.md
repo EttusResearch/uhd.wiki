@@ -79,7 +79,7 @@ These examples demonstrate a lot of the core features of RFNoC.
 
 ## Getting started with GNU Radio + RFNoC
 
-A good way of getting started with RFNoC in a more tangible fashion is to use GNU Radio. You will need the <https://github.com/EttusResearch/gnuradio> out-of-tree module (OOT) to be able to use RFNoC blocks in your local GNU Radio / GRC installation. This OOT contains a few blocks that allow you to configure your FPGA through GRC (*Note:* As these blocks mature, they will be upstreamed to gr-uhd).
+A good way of getting started with RFNoC in a more tangible fashion is to use GNU Radio. You will need the [gr-ettus](https://github.com/EttusResearch/gr-ettus) out-of-tree module (OOT) to be able to use RFNoC blocks in your local GNU Radio / GRC installation. This OOT contains a few blocks that allow you to configure your FPGA through GRC (*Note:* As these blocks mature, they will be upstreamed to gr-uhd).
 
 In order to be able to build gr-ettus, you will need a very recent GNU Radio (at least version 3.7.6) and UHD installed from the rfnoc-devel branch.
 
