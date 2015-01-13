@@ -120,9 +120,10 @@ RFNoC related blocks generally reside in `fpga/usrp3/lib/rfnoc/`
 Block | Filename | Description
 -----------------|----------|------------
 FIFO  | noc_block_axi_fifo_loopback.v | Simple FIFO loopback / passthrough block.
-FFT   | noc_block_fft.v | Xilinx coregen based Fast Fourier Transform up to length 2048.
+FFT   | noc_block_fft.v | Xilinx coregen based Fast Fourier Transform up to length 4096.
 FIR   | noc_block_fir_filter.v | Xilinx coregen based Finite Impulse Response Filter, 41 taps, reconfigurable tap coefficients.
 Window | noc_block_window.v | Windowing block for use with FFT block.
+Vector IIR | noc_block_vector_iir.v | Single pole IIR with configurable coefficients that filters data along vectors (i.e. parallel streams of samples). Useful with FFT output.
 AddSub | noc_block_addsub.v | Example of using multiple block ports in a single RFNoC block to add and subtract streams.
 Null Source Sink | noc_block_null_source_sink.v | Generates dummy packets and can consume packets at a configurable rate. Useful for testing.
 Packet Resizer | noc_block_packet_resizer.v | Resizes input packets to a configurable size (larger or smaller than source packets).
