@@ -118,14 +118,12 @@ from an infinite-stream type to a bursty type, which is where we start using end
 For packets going to the crossbar, the destination addresses is interpreted as:
 
 ```
-+---------------------+---------------------+---------------------+---------------------+
-| Crossbar Address (8 Bits)                 | Port (4 Bits)       | Block Port (4 Bits) |
-+---------------------+---------------------+---------------------+---------------------+
++------------------------+------------------------+------------------------+------------------------+
+| Crossbar Address (8 Bits)                       | Crossbar Port (4 Bits) | Block Port (4 Bits)    |
++------------------------+------------------------+------------------------+------------------------+
 ```
 
-When using 8-Bit format to represent sids, a packet going to address 2.0, 2.1, 2.2, ...,
-2.15 all go to the first port on the crossbar (because the 4 Bit port address is zero,
-only the block port is different).
+A packet going to address (hex) 02:00, 02:01, 02:02, ..., 02:0F all go to the first port on the crossbar (because the 4 bit crossbar port address is zero, only the block port is different).
 
 ### 1.3.1 FPGA Changes / Crossbar
 
@@ -682,4 +680,3 @@ Find the list of NoC-IDs in the XML descriptors in `include/uhd/usrp/rfnoc/block
 ** Know how many packets per vector there are
 ** Wait until the correct number of packets are available
 ** When a packet is dropped (e.g. overflows), all packets corresponding to one vector must be dropped
-
