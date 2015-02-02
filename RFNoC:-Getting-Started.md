@@ -156,14 +156,14 @@ Many designs will want to use an AXI Stream interface with only sample data. How
 _Note: AXI Wrapper also supports AXI Stream buses for configuration. These buses are driven via the setting register bus and do not have back pressure. They also consume two user register addresses per bus._
 
 ##### Wiring up a computation engine
-Hooking up computation engines to the RFNoC AXI Stream crossbar occurs in the file `rfnoc_auto_ce_inst.v`. In the future this file will be automatically generated, but for now CEs need to be manually instantiated. Remember to adjust the parameter `NUM_CE` to match the number of instantiated CEs.
+Hooking up computation engines to the RFNoC AXI Stream crossbar occurs in the files `rfnoc_auto_ce_inst_x300.v` and `rfnoc_auto_ce_inst_x310.v`. In the future these files will be automatically generated, but for now CEs need to be manually instantiated. Remember to adjust the parameter `NUM_CE` to match the number of instantiated CEs.
 
 ##### Building an image with RFNoC
 The build process is based on the typical makefile approach for building FPGA images for other products. Make sure to include the files associated with your CEs in the appropriate Makefile.srcs (likely `usrp3/lib/rfnoc/Makefile.src`). RFNoC will be included in the FPGA image if the environmental variable "RFNOC" is set.
 
-X310: `make RFNOC=1 X310_HGS`
+X310: `make X310_HGS`
 
-X300: `make RFNOC=1 X300_HGS`
+X300: `make X300_HGS`
 
 
  
