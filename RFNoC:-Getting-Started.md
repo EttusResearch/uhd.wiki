@@ -165,10 +165,8 @@ Navigate to USRP FPGA toplevel directory (i.e. `usrp3/top/x300` or `usrp3/top/e3
 
 Run `source setupenv.sh` then makefile
 
-X310: `make X310_RFNOC_HGS`
-or
-X300: `make X300_RFNOC_HGS`
-or
+X310: `make X310_RFNOC_HGS`,
+X300: `make X300_RFNOC_HGS`,
 E310: `make E310_RFNOC`
 
 Outputs will be placed in `build` directory
