@@ -159,11 +159,16 @@ _Note: AXI Wrapper also supports AXI Stream buses for configuration. These buses
 Hooking up computation engines to the RFNoC AXI Stream crossbar occurs in the files `rfnoc_auto_ce_inst_x300.v` and `rfnoc_auto_ce_inst_x310.v`. In the future these files will be automatically generated, but for now CEs need to be manually instantiated. Remember to adjust the parameter `NUM_CE` to match the number of instantiated CEs.
 
 ##### Building an image with RFNoC
-The build process is based on the typical makefile approach for building FPGA images for other products. Make sure to include the files associated with your CEs in the appropriate Makefile.srcs (likely `usrp3/lib/rfnoc/Makefile.src`). RFNoC will be included in the FPGA image if the environmental variable "RFNOC" is set.
+The build process is based on the typical makefile approach for building FPGA images for other products except we use a different make target. Make sure to include the files associated with your CEs in the appropriate Makefile.srcs (likely `usrp3/lib/rfnoc/Makefile.src`).
 
-X310: `make X310_HGS`
+Navigate to USRP FPGA toplevel directory (i.e. `usrp3/top/x300` or `usrp3/top/e300`)
 
-X300: `make X300_HGS`
+Run `source setupenv.sh` then makefile
 
+X310: `make X310_RFNOC_HGS`
+or
+X300: `make X300_RFNOC_HGS`
+or
+E310: `make E310_RFNOC`
 
- 
+Outputs will be placed in `build` directory
