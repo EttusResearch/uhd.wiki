@@ -16,5 +16,8 @@ If you would like to try early access to our alpha release of RFNoC, please read
 These are known issues with the current state of RFNoC. All of these issues are being worked on.
 
 * MIMO/aligned streaming currently not supported in GNU Radio
-* Overruns in radio can stall streaming on RX
+* Overruns in radio can stall streaming on RX resulting in timeout reported to user
 * XML description of blocks incomplete
+* E310 only: Radio channel B cannot receive / transmit
+* E310 only: GNU Radio flowgraphs must be manually killed with `killall python`
+* E310 only: Block ports currently not supported
