@@ -20,3 +20,4 @@ These are known issues with the current state of RFNoC. All of these issues are 
 * XML description of blocks incomplete
 * E310 only: GNU Radio flowgraphs using XMLRPC Server must be manually killed with `killall python`
 * E310 only: Block ports currently not supported
+* E310 only: Max number of blocks is 3 (plus 2 radios)
