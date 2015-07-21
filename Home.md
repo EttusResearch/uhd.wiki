@@ -7,6 +7,8 @@ The *USRP Hardware Driver™* software (UHD™) is the hardware driver for all U
 
 > Note: RFNoC is still under heavy development and should be considered alpha. API can change anytime and it is not recommended building production code based off of this.
 
+RFNoC is supported on all third generation USRP devices which includes the X300, X310, and E310.
+
 If you would like to try early access to our alpha release of RFNoC, please read these pages:
 * [[RFNoC - Getting Started|RFNoC: Getting Started]]
 * [[RFNoC - Specification|RFNoC:--Specification]]
