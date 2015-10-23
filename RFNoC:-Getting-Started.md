@@ -161,14 +161,14 @@ Hooking up computation engines to the RFNoC AXI Stream crossbar occurs in the fi
 ##### Building an image with RFNoC
 The build process is based on the typical makefile approach for building FPGA images for other products except we use a different make target. Make sure to include the files associated with your CEs in the appropriate Makefile.srcs (likely `usrp3/lib/rfnoc/Makefile.src`).
 
-Install Xilinx's Vivado 2014.4 FPGA design suite
+Install Xilinx's Vivado 2015.2 FPGA design suite
 
 Navigate to USRP FPGA toplevel directory (i.e. `usrp3/top/x300` or `usrp3/top/e300`)
 
 Run `source setupenv.sh` then makefile
 
-X310: `make X310_RFNOC_HGS`,
-X300: `make X300_RFNOC_HGS`,
+X310: `make X310_HGS_RFNOC`,
+X300: `make X300_HGS_RFNOC`,
 E310: `make E310_RFNOC`
 
 Outputs will be placed in `build` directory
