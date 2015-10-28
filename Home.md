@@ -20,7 +20,7 @@ These are known issues with the current state of RFNoC. All of these issues are 
 * MIMO/aligned streaming currently not supported in GNU Radio
 * Overruns in radio can stall streaming on RX resulting in timeout reported to user
 * XML description of blocks incomplete
-* X3x0 only: PCI Express interface not supported
+* X3x0 only: PCI Express interface is not supported
 * E310 only: GNU Radio flowgraphs using XMLRPC Server must be manually killed with `killall python`
 * E310 only: Block ports currently not supported. This issue causes the AddSub block to fail.
 * E310 only: Max number of blocks is 3 (plus 2 radios)
