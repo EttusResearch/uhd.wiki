@@ -17,7 +17,7 @@ If you would like to try early access to our alpha release of RFNoC, please read
 
 These are known issues with the current state of RFNoC. All of these issues are being worked on.
 
-* MIMO/aligned streaming currently not supported in GNU Radio
+* Pure FPGA flow graphs currently unsupported
 * Overruns in radio can stall streaming on RX resulting in timeout reported to user
 * XML description of blocks incomplete
 * X3x0 only: PCI Express interface is not supported
