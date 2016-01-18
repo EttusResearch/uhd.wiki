@@ -17,10 +17,7 @@ If you would like to try early access to our alpha release of RFNoC, please read
 
 These are known issues with the current state of RFNoC. All of these issues are being worked on.
 
-* Pure FPGA flow graphs currently unsupported
+* Pure FPGA flow graphs currently unsupported (i.e. RX->TX loopback)
 * Overruns in radio can stall streaming on RX resulting in timeout reported to user
 * XML description of blocks incomplete
 * X3x0 only: PCI Express interface is not supported
-* E310 only: GNU Radio flowgraphs using XMLRPC Server must be manually killed with `killall python`
-* E310 only: Block ports currently not supported. This issue causes the AddSub block to fail.
-* E310 only: Max number of blocks is 3 (plus 2 radios)
