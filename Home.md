@@ -2,22 +2,14 @@
 
 The *USRP Hardware Driver™* software (UHD™) is the hardware driver for all USRP devices. It works on all major platforms (Linux, Windows, and Mac) and can be built with GCC, Clang, and MSVC compilers.
 
+For more information on UHD and USRPs, please consult either the manual or the knowledge base:
 
-## RFNoC
+- Manual: http://files.ettus.com/manual/
+- Knowledge Base: https://kb.ettus.com/Knowledge_Base
 
-> Note: RFNoC is still under heavy development and should be considered alpha. API can change anytime and it is not recommended building production code based off of this.
+The manual is valid for the latest stable release, and contains the UHD API
+reference manual, as well as information about the various devices.
 
-RFNoC is supported on all third generation USRP devices which includes the X300, X310, and E310.
-
-If you would like to try early access to our alpha release of RFNoC, please read these pages:
-* [[RFNoC - Getting Started|RFNoC: Getting Started]]
-* [[RFNoC - Specification|RFNoC:--Specification]]
-
-### Known outstanding bugs / missing features:
-
-These are known issues with the current state of RFNoC. All of these issues are being worked on.
-
-* Pure FPGA flow graphs currently unsupported (i.e. RX->TX loopback)
-* Overruns in radio can stall streaming on RX resulting in timeout reported to user
-* XML description of blocks incomplete
-* X3x0 only: PCI Express interface is not supported
+The knowledge base is a collection of articles and tutorials for various
+problems and knowledge levels, starting from "Getting Started Guides" to
+more in-depth application notes.
